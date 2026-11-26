@@ -7,12 +7,13 @@ interface MachineModalProps {
 }
 
 export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) => {
-  const [activeTab, setActiveTab] = useState<'aim' | 'yamedoki' | 'settings'>('aim')
+  const [activeTab, setActiveTab] = useState<'yamedoki' | 'settings'>('yamedoki')
   // Accordion state: default all closed ({})
   const [openCategories, setOpenCategories] = useState<{ [key: number]: boolean }>({})
 
-  // Reset category state when machine changes
+  // Reset tab and category state when machine changes
   useEffect(() => {
+    setActiveTab('yamedoki')
     setOpenCategories({})
   }, [machine?.id])
 
@@ -56,14 +57,8 @@ export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) 
           <h2 className="modal-name">{machine.name}</h2>
         </div>
 
-        {/* 3 Core Tab Navigation: 狙い目 / やめ時 / 示唆 */}
+        {/* 2 Core Tab Navigation: やめ時 / 示唆 */}
         <div className="modal-nav-tabs">
-          <button
-            className={`nav-tab-btn ${activeTab === 'aim' ? 'active' : ''}`}
-            onClick={() => setActiveTab('aim')}
-          >
-            🎯 狙い目
-          </button>
           <button
             className={`nav-tab-btn ${activeTab === 'yamedoki' ? 'active' : ''}`}
             onClick={() => setActiveTab('yamedoki')}
@@ -80,34 +75,7 @@ export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) 
 
         {/* Modal Content Area */}
         <div className="modal-scroll-area">
-          {/* TAB 1: 🎯 狙い目 & 動画要約 */}
-          {activeTab === 'aim' && (
-            <div className="tab-pane">
-              {/* 要点！ */}
-              <div className="aim-block video-summary-box">
-                <div className="block-label">💡 要点！</div>
-                <ul className="video-summary-list">
-                  {machine.aimPoints.videoSummary.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* 狙い目 */}
-              <div className="aim-block triggers-box">
-                <div className="block-label">🎯 狙い目</div>
-                <div className="trigger-chips">
-                  {machine.aimPoints.triggerSignals.map((sig, i) => (
-                    <div key={i} className="trigger-chip-item">
-                      <span className="bullet">▶</span> {sig}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: 🛑 やめ時（信号機カラー） */}
+          {/* TAB 1: 🛑 やめ時（信号機カラー） */}
           {activeTab === 'yamedoki' && (
             <div className="tab-pane">
               <div className="yame-traffic-box green-box">
