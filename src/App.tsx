@@ -196,10 +196,10 @@ function App() {
         <section id="machines" className="machines-section">
           <div className="section-title-wrap">
             <h2 className="section-title">
-              <span>現場用カンペ（やめ時・示唆）</span>
+              <span>現場用カンペ（要点・やめ時・示唆）</span>
             </h2>
             <p className="section-subtitle">
-              ホールでサクッと1秒確認できる広告ゼロのカンペポータル。気になる機種をタップすると、やめ時と各種示唆が即座に確認できます。
+              ホールでサクッと1秒確認できる広告ゼロのカンペポータル。気になる機種をタップすると、要点・やめ時・各種示唆が即座に確認できます。
             </p>
           </div>
 

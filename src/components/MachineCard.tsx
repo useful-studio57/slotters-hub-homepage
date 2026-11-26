@@ -28,7 +28,7 @@ export const MachineCard: React.FC<MachineCardProps> = ({ machine, onSelect }) =
       </div>
 
       <button className="machine-view-btn">
-        示唆・やめどきを見る <span>→</span>
+        要点・やめ時・示唆を見る <span>→</span>
       </button>
     </div>
   )

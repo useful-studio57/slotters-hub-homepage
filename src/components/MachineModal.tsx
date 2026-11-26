@@ -7,13 +7,13 @@ interface MachineModalProps {
 }
 
 export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) => {
-  const [activeTab, setActiveTab] = useState<'yamedoki' | 'settings'>('yamedoki')
+  const [activeTab, setActiveTab] = useState<'summary' | 'yamedoki' | 'settings'>('summary')
   // Accordion state: default all closed ({})
   const [openCategories, setOpenCategories] = useState<{ [key: number]: boolean }>({})
 
   // Reset tab and category state when machine changes
   useEffect(() => {
-    setActiveTab('yamedoki')
+    setActiveTab('summary')
     setOpenCategories({})
   }, [machine?.id])
 
@@ -57,8 +57,14 @@ export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) 
           <h2 className="modal-name">{machine.name}</h2>
         </div>
 
-        {/* 2 Core Tab Navigation: やめ時 / 示唆 */}
+        {/* 3 Core Tab Navigation: 要点 / やめ時 / 示唆 */}
         <div className="modal-nav-tabs">
+          <button
+            className={`nav-tab-btn ${activeTab === 'summary' ? 'active' : ''}`}
+            onClick={() => setActiveTab('summary')}
+          >
+            💡 要点
+          </button>
           <button
             className={`nav-tab-btn ${activeTab === 'yamedoki' ? 'active' : ''}`}
             onClick={() => setActiveTab('yamedoki')}
@@ -75,7 +81,21 @@ export const MachineModal: React.FC<MachineModalProps> = ({ machine, onClose }) 
 
         {/* Modal Content Area */}
         <div className="modal-scroll-area">
-          {/* TAB 1: 🛑 やめ時（信号機カラー） */}
+          {/* TAB 1: 💡 要点！ */}
+          {activeTab === 'summary' && (
+            <div className="tab-pane">
+              <div className="aim-block video-summary-box">
+                <div className="block-label">💡 要点！</div>
+                <ul className="video-summary-list">
+                  {machine.aimPoints.videoSummary.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: 🛑 やめ時（信号機カラー） */}
           {activeTab === 'yamedoki' && (
             <div className="tab-pane">
               <div className="yame-traffic-box green-box">
